@@ -1,10 +1,10 @@
 %define	last_tar_git_commit d2e13bf0
-%define	last_git_commit e4aca63
+%define	last_git_commit 94d853b2ea81
 
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	136
-Release:	2.%{last_git_commit}%{?dist}
+Version:	144
+Release:	3.%{last_git_commit}%{?dist}
 Epoch:		3
 Group:		System Environment/Base
 License:	GPLv2
@@ -23,6 +23,9 @@ Patch4:		mcelog-update-9de4924.patch
 Patch5:		mcelog-update-e7e0ac1.patch
 Patch6:		mcelog-patch-1bd2984.patch
 Patch7:		mcelog-update-e4aca63.patch
+Patch8:		mcelog-update-94d853b2ea81.patch
+Patch9:		mcelog-patch-e9aeed03f3d1.patch
+Patch10:	mcelog-patch-cfa11588ad8b.patch
 URL:		https://github.com/andikleen/mcelog.git
 Buildroot:	%{_tmppath}/%{name}-%{version}-root
 ExclusiveArch:	i686 x86_64
@@ -44,7 +47,10 @@ on x86-32 and x86-64 systems. It can be run either as a daemon, or by cron.
 %patch4 -p1 -b .mcelog-update-9de4924
 %patch5 -p1 -b .mcelog-update-e7e0ac1
 %patch6 -p1 -b .mcelog-patch-1bd2984
-%patch7 -p1 -b .mcelog-patch-e4aca63
+%patch7 -p1 -b .mcelog-update-e4aca63
+%patch8 -p1 -b .mcelog-update-94d853b2ea81
+%patch9 -p1 -b .mcelog-patch-e9aeed03f3d1
+%patch10 -p1 -b .mcelog-patch-e9aeed03f3d1
 
 %build
 mkdir -p $RPM_BUILD_ROOT/%{_sysconfdir}
@@ -96,7 +102,7 @@ fi
 
 %files
 %defattr(-,root,root,-)
-%doc README CHANGES
+%doc README.md CHANGES
 %{_sbindir}/mcelog
 %dir %{_sysconfdir}/mcelog
 %{_sysconfdir}/mcelog/triggers
@@ -107,8 +113,19 @@ fi
 %attr(0644,root,root) %{_mandir}/*/*
 
 %changelog
-* Mon Oct 31 2016 Prarit Bhargava <prarit@redhat.com> - 3:136.2.e4aca63
-- fix post-uninstall script warning during upgrade [1388427]
+* Thu Apr 27 2017 Prarit Bhargava <prarit@redhat.com> - 3:144.3.94d853b2ea81
+- Fix "warning: 16 bytes ignored in each record" warning [1445809]
+* Thu Feb  2 2017 Prarit Bhargava <prarit@redhat.com> - 3:144.2.94d853b2ea81
+- mcelog: is_cpu_supported() error message must be printed Eprintf [1406626]
+* Wed Nov 30 2016 Prarit Bhargava <prarit@redhat.com> - 3:144.1.94d853b2ea81
+- update NVR to 144 to match upstream
+- add Denverton SoC support [1273768]
+- add Kabylake U/Y support, 0x8E [1310954]
+- add Kabylake H/S support, 0x9E [1310955]
+- add Knights Mill support [1381316]
+- mcelog didn't remove /var/run/mcelog-client when exitting [1362123]
+* Mon Oct 24 2016 Prarit Bhargava <prarit@redhat.com> - 3:136.2.e4aca63
+- fix post-uninstall script warning during upgrade [1257116]
 * Fri May 13 2016 Prarit Bhargava <prarit@redhat.com> - 3:136-1.e4aca63
 - update NVR to 136 to match upstream [1336431]
 - additional general fixes [1336431]
