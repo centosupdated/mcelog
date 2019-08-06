@@ -4,7 +4,7 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
 Version:	144
-Release:	9.%{last_git_commit}%{?dist}
+Release:	10.%{last_git_commit}%{?dist}
 Epoch:		3
 Group:		System Environment/Base
 License:	GPLv2
@@ -32,6 +32,8 @@ Patch12:	mcelog-patch-0755b55af.patch
 Patch13:	mcelog-patch-59b8cab3f.patch
 Patch14:	mcelog-patch-f8f1490cb.patch
 Patch15:	mcelog-patch-595a2dcfe.patch
+Patch16:	mcelog-patch-6ed93e30f835.patch
+Patch17:	mcelog-patch-d1f37aae14d4.patch
 URL:		https://github.com/andikleen/mcelog.git
 Buildroot:	%{_tmppath}/%{name}-%{version}-root
 ExclusiveArch:	i686 x86_64
@@ -62,6 +64,8 @@ on x86-32 and x86-64 systems. It can be run either as a daemon, or by cron.
 %patch13 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 mkdir -p $RPM_BUILD_ROOT/%{_sysconfdir}
@@ -133,6 +137,9 @@ fi
 %attr(0644,root,root) %{_mandir}/*/*
 
 %changelog
+* Mon Feb 25 2019 Prarit Bhargava <prarit@redhat.com> - 3:144.10.94d853b2ea81
+- mcelog: Deduce channel number for Haswell/Broadwell/Skylake systems [1641043]
+- mcelog: Add decoding for Optane DC persistent memory mode [1645345]
 * Fri Jun 29 2018 Prarit Bhargava <prarit@redhat.com> - 3:144.9.94d853b2ea81
 - Print microcode version when the kernel provides it [1593109]
 * Tue Oct 17 2017 Prarit Bhargava <prarit@redhat.com> - 3:144.8.94d853b2ea81
