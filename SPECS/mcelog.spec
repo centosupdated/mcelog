@@ -1,12 +1,12 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	165
+Version:	166
 Release:	0%{?dist}
 Epoch:		3
 Group:		System Environment/Base
 License:	GPLv2
 URL:		https://github.com/andikleen/mcelog
-Source0:	%{url}/archive/mcelog-%{version}.zip
+Source0:	%{url}/archive/v%{version}.zip
 # note that this source OVERRIDES the one on the tarball above!
 Source1:	mcelog.conf
 Source2:	mcelog.service
@@ -66,6 +66,8 @@ install -p -m644 mcelog*.5 $RPM_BUILD_ROOT/%{_mandir}/man5/
 %{_mandir}/*/*
 
 %changelog
+* Mon Jun  1 2020 Prarit Bhargava <prarit@redhat.com> - 3:166-0
+- Add support for Icelake Server [1783101]
 * Tue Dec 10 2019 Prarit Bhargava <prarit@redhat.com> - 3:165-0
 - Add support for Icelake [1485541]
 * Mon Apr  1 2019 Prarit Bhargava <prarit@redhat.com> - 3:162-2
