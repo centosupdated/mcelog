@@ -1,6 +1,6 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	173
+Version:	175
 Release:	0%{?dist}
 Epoch:		3
 Group:		System Environment/Base
@@ -66,6 +66,9 @@ install -p -m644 mcelog*.5 $RPM_BUILD_ROOT/%{_mandir}/man5/
 %{_mandir}/*/*
 
 %changelog
+* Wed Apr  7 2021 Prarit Bhargava <prarit@redhat.com> - 3:175-0
+- Update to v175 [1921751]
+- adds support for Sapphire Rapids [1838392]
 * Mon Nov 16 2020 Prarit Bhargava <prarit@redhat.com> - 3:173-0
 - Update to v173
 - adds support for Tigerlake, Rocketlake, Alderlake, Lakefield
