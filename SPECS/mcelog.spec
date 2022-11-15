@@ -1,7 +1,7 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	179
-Release:	2%{?dist}
+Version:	182
+Release:	3%{?dist}
 Epoch:		3
 License:	GPLv2
 URL:		https://github.com/andikleen/mcelog
@@ -24,6 +24,9 @@ on x86-32 and x86-64 systems.
 %autosetup
 
 %build
+# automatically populate the .os_version file so that "mcelog --version"
+# returns a valid value instead of "unknown"
+echo "%{version}-%{release}" > .os_version
 %make_build CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
 
 %install
@@ -60,6 +63,21 @@ install -p -m644 mcelog*.5 $RPM_BUILD_ROOT/%{_mandir}/man5/
 %{_mandir}/*/*
 
 %changelog
+* Tue Jun 21 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-3
+* Also update local mcelog.conf
+
+* Wed Jun 15 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-2
+* Bump NVR to kick build
+
+* Mon Jun 13 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-1
+- Change CE threshhold from 10/day to 2/day [2094574]
+
+* Wed Apr 20 2022 Prarit Bhargava <prarit@redhat.com> - 3:180-1
+- update .os_version
+
+* Wed Mar 09 2022 Prarit Bhargava <prarit@redhat.com> - 3:180-0
+- Update to v180 [2040073]
+
 * Mon Oct 18 2021 Prarit Bhargava <prarit@redhat.com> - 3:179-2
 - Update to v179 [2013002]
 - fix annocheck errors found during CI [2013002]
