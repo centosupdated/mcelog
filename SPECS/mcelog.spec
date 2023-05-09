@@ -1,7 +1,7 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	182
-Release:	3%{?dist}
+Version:	189
+Release:	0%{?dist}
 Epoch:		3
 License:	GPLv2
 URL:		https://github.com/andikleen/mcelog
@@ -63,6 +63,9 @@ install -p -m644 mcelog*.5 $RPM_BUILD_ROOT/%{_mandir}/man5/
 %{_mandir}/*/*
 
 %changelog
+* Fri Sep  2 2022 Prarit Bhargava <prarit@redhat.com> - 3:198-0
+* Add support for RPL-P, RPL-S, ADL-N
+
 * Tue Jun 21 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-3
 * Also update local mcelog.conf
 
