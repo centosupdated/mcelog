@@ -1,12 +1,12 @@
 Summary:	Tool to translate x86-64 CPU Machine Check Exception data
 Name:		mcelog
-Version:	180
+Version:	189
 Release:	0%{?dist}
 Epoch:		3
 Group:		System Environment/Base
 License:	GPLv2
 URL:		https://github.com/andikleen/mcelog
-Source0:	%{url}/archive/v%{version}.zip
+Source0:	%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 # note that this source OVERRIDES the one on the tarball above!
 Source1:	mcelog.conf
 Source2:	mcelog.service
@@ -66,6 +66,12 @@ install -p -m644 mcelog*.5 $RPM_BUILD_ROOT/%{_mandir}/man5/
 %{_mandir}/*/*
 
 %changelog
+* Fri Sep  2 2022 Prarit Bhargava <prarit@redhat.com> - 3:189-0
+- Add support for RPL-P, RPL-S, ADL-N
+* Fri Jun 24 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-1
+- Update local copy of mcelog.conf [2094574]
+* Mon Jun 13 2022 Prarit Bhargava <prarit@redhat.com> - 3:182-0
+- Change CE threshhold from 10/day to 2/day [2094574]
 * Wed Mar  9 2022 Prarit Bhargava <prarit@redhat.com> - 3:180-0
 - update to v180 [1971908]
 * Mon Oct 11 2021 Prarit Bhargava <prarit@redhat.com> - 3:176-1
